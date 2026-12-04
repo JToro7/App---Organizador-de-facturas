@@ -24,7 +24,7 @@ function Show-FatalStartupError {
             Add-Type -AssemblyName System.Windows.Forms
             [System.Windows.Forms.MessageBox]::Show(
                 "No se pudo iniciar la interfaz del Organizador:`n`n$Message`n`nDetalle guardado en: $logPath",
-                "GabaFolio — Error",
+                "GabaFolio - Error",
                 [System.Windows.Forms.MessageBoxButtons]::OK,
                 [System.Windows.Forms.MessageBoxIcon]::Error
             ) | Out-Null

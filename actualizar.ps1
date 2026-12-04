@@ -380,7 +380,7 @@ function Start-MainUI {
     if (-not [string]::IsNullOrWhiteSpace($InitialFolder)) {
         $argList += @("-InitialFolder", "`"$InitialFolder`"")
     }
-    Start-Process -FilePath "powershell.exe" -ArgumentList $argList -WorkingDirectory $ScriptRoot | Out-Null
+    Start-Process -FilePath "powershell.exe" -ArgumentList $argList -WorkingDirectory $ScriptRoot -WindowStyle Hidden | Out-Null
 }
 
 # Modo solo verificación (usado por UI o diagnóstico)

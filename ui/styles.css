@@ -141,12 +141,9 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background-color: var(--logo-bg);
-  border: 1px solid var(--hairline);
-  box-shadow: var(--shadow-sm);
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
 }
 
 .brand-mark .logo-detail {

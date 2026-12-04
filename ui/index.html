@@ -28,11 +28,16 @@
     <header class="topbar">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-            <path d="M46 12H20C14.48 12 10 16.48 10 22V42C10 47.52 14.48 52 20 52H44C48.42 52 52 48.42 52 44V31H33V37.5H45V43.5C45 44.33 44.33 45 43.5 45H20.5C18.57 45 17 43.43 17 41.5V22.5C17 20.57 18.57 19 20.5 19H46V12Z" fill="var(--logo-primary)"/>
-            <rect class="logo-detail" x="23" y="23.5" width="16" height="4.2" rx="1.6" fill="var(--logo-secondary)"/>
-            <rect class="logo-detail" x="23" y="31" width="8.5" height="4.2" rx="1.6" fill="var(--logo-tertiary)"/>
-            <path d="M42 12L52 22H44.5C43.12 22 42 20.88 42 19.5V12Z" fill="var(--logo-accent)"/>
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <!-- Capa 1 (Exterior): G hexagonal -->
+            <path d="M11 22L17.5 18.2V21.5L16 22.4V40.5L32 49.8L48 40.5V36.2H36.5L31.5 31.5H53V43.4L32 55.6L11 43.4V22Z" fill="var(--logo-primary)"/>
+            <!-- Capa 2 (Intermedia): Folio intermedio (se oculta en tamaño compacto) -->
+            <path class="logo-detail" d="M18.5 14.5H22.5V37.2L32 42.8L41.5 37.2V36.8H45.5V39.6L32 47.4L18.5 39.6V14.5Z" fill="var(--logo-tertiary)"/>
+            <!-- Capa 3 (Interior): Hoja superior (se oculta en tamaño compacto) -->
+            <path class="logo-detail" d="M24 9.5H36.5V13.5H28V34L32 36.4L36.5 33.8H42L32 40.5L24 35.8V9.5Z" fill="var(--logo-secondary)"/>
+            <rect class="logo-detail" x="39.5" y="19.5" width="3.8" height="10" fill="var(--logo-secondary)"/>
+            <!-- Esquina doblada esmeralda -->
+            <path d="M37.5 9.5L45 17.5H37.5V9.5Z" fill="var(--logo-accent)"/>
           </svg>
         </span>
         <div class="brand-text">

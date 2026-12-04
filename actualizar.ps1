@@ -43,93 +43,112 @@ function Show-SplashScreen {
 
     $form = New-Object System.Windows.Forms.Form
     $form.Text = "GabaFolio"
-    $form.Size = New-Object System.Drawing.Size(440, 260)
+    $form.Size = New-Object System.Drawing.Size(440, 270)
     $form.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::None
     $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
-    $form.BackColor = [System.Drawing.Color]::FromArgb(248, 250, 252)
+    $form.BackColor = [System.Drawing.Color]::FromArgb(255, 255, 255)
     $form.TopMost = $true
     $form.ShowInTaskbar = $true
 
-    # Borde sutil y logo vectorial grande de GabaFolio (Propuesta 3)
+    # Logo vectorial exacto de Propuesta 3 (3 capas hexagonales convergentes + esquina esmeralda sobre fondo blanco)
     $form.Add_Paint({
         param($sender, $e)
         $g = $e.Graphics
         $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
 
-        $borderPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(203, 213, 225), 1)
+        $borderPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(226, 232, 240), 1)
         $g.DrawRectangle($borderPen, 0, 0, $sender.Width - 1, $sender.Height - 1)
         $borderPen.Dispose()
 
-        # Contenedor redondeado del logo (88x88 centrado arriba)
-        $lx = 176; $ly = 28; $ls = 88; $r = 20
-        $tilePath = New-Object System.Drawing.Drawing2D.GraphicsPath
-        $tilePath.AddArc($lx, $ly, $r, $r, 180, 90)
-        $tilePath.AddArc($lx + $ls - $r, $ly, $r, $r, 270, 90)
-        $tilePath.AddArc($lx + $ls - $r, $ly + $ls - $r, $r, $r, 0, 90)
-        $tilePath.AddArc($lx, $ly + $ls - $r, $r, $r, 90, 90)
-        $tilePath.CloseFigure()
+        # Área del logo: 96x96 centrado arriba (x=172, y=22), espacio de coordenadas 0..64 (escala 1.5)
+        $g.TranslateTransform(172, 22)
+        $g.ScaleTransform(1.5, 1.5)
 
+        # Capa 1 (Exterior): Azul marino oscuro (#0F172A) - G hexagonal con barra horizontal superior derecha
         $navyBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(15, 23, 42))
-        $g.FillPath($navyBrush, $tilePath)
-        $navyBrush.Dispose()
-        $tilePath.Dispose()
-
-        # Escala interna 64x64 -> 88x88 (factor 1.375)
-        $scale = $ls / 64.0
-        $g.TranslateTransform($lx, $ly)
-        $g.ScaleTransform($scale, $scale)
-
-        # Marco G blanco
-        $whiteBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(248, 250, 252))
-        $gPath = New-Object System.Drawing.Drawing2D.GraphicsPath
-        $gPath.AddPolygon([System.Drawing.PointF[]]@(
-            [System.Drawing.PointF]::new(46, 14),
-            [System.Drawing.PointF]::new(16, 14),
-            [System.Drawing.PointF]::new(12, 18),
-            [System.Drawing.PointF]::new(12, 46),
-            [System.Drawing.PointF]::new(16, 50),
-            [System.Drawing.PointF]::new(48, 50),
-            [System.Drawing.PointF]::new(52, 46),
-            [System.Drawing.PointF]::new(52, 30),
-            [System.Drawing.PointF]::new(32, 30),
-            [System.Drawing.PointF]::new(32, 37),
-            [System.Drawing.PointF]::new(44, 37),
-            [System.Drawing.PointF]::new(44, 43),
-            [System.Drawing.PointF]::new(19, 43),
-            [System.Drawing.PointF]::new(19, 21),
-            [System.Drawing.PointF]::new(46, 21)
+        $layer1 = New-Object System.Drawing.Drawing2D.GraphicsPath
+        $layer1.AddPolygon([System.Drawing.PointF[]]@(
+            [System.Drawing.PointF]::new(11, 22),
+            [System.Drawing.PointF]::new(17.5, 18.2),
+            [System.Drawing.PointF]::new(17.5, 21.5),
+            [System.Drawing.PointF]::new(16, 22.4),
+            [System.Drawing.PointF]::new(16, 40.5),
+            [System.Drawing.PointF]::new(32, 49.8),
+            [System.Drawing.PointF]::new(48, 40.5),
+            [System.Drawing.PointF]::new(48, 36.2),
+            [System.Drawing.PointF]::new(36.5, 36.2),
+            [System.Drawing.PointF]::new(31.5, 31.5),
+            [System.Drawing.PointF]::new(53, 31.5),
+            [System.Drawing.PointF]::new(53, 43.4),
+            [System.Drawing.PointF]::new(32, 55.6),
+            [System.Drawing.PointF]::new(11, 43.4)
         ))
-        $g.FillPath($whiteBrush, $gPath)
-        $whiteBrush.Dispose()
-        $gPath.Dispose()
+        $g.FillPath($navyBrush, $layer1)
+        $navyBrush.Dispose()
+        $layer1.Dispose()
 
-        # Barras convergentes azul cobalto (proporciones finas Nivel 1)
-        $blue1 = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(96, 165, 250))
-        $blue2 = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(59, 130, 246))
-        $g.FillRectangle($blue1, 24, 24.5, 16, 4.0)
-        $g.FillRectangle($blue2, 24, 32.0, 8.5, 4.0)
-        $blue1.Dispose()
-        $blue2.Dispose()
+        # Capa 2 (Intermedia): Azul cobalto medio (#1D4ED8)
+        $cobaltMid = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(29, 78, 216))
+        $layer2 = New-Object System.Drawing.Drawing2D.GraphicsPath
+        $layer2.AddPolygon([System.Drawing.PointF[]]@(
+            [System.Drawing.PointF]::new(18.5, 14.5),
+            [System.Drawing.PointF]::new(22.5, 14.5),
+            [System.Drawing.PointF]::new(22.5, 37.2),
+            [System.Drawing.PointF]::new(32, 42.8),
+            [System.Drawing.PointF]::new(41.5, 37.2),
+            [System.Drawing.PointF]::new(41.5, 36.8),
+            [System.Drawing.PointF]::new(36, 36.8),
+            [System.Drawing.PointF]::new(45.5, 36.8),
+            [System.Drawing.PointF]::new(45.5, 39.6),
+            [System.Drawing.PointF]::new(32, 47.4),
+            [System.Drawing.PointF]::new(18.5, 39.6)
+        ))
+        $g.FillPath($cobaltMid, $layer2)
+        $cobaltMid.Dispose()
+        $layer2.Dispose()
 
-        # Esquina doblada verde esmeralda
+        # Capa 3 (Interior): Azul cobalto brillante (#2563EB) - hoja superior
+        $cobaltBright = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(37, 99, 235))
+        $layer3 = New-Object System.Drawing.Drawing2D.GraphicsPath
+        $layer3.AddPolygon([System.Drawing.PointF[]]@(
+            [System.Drawing.PointF]::new(24, 9.5),
+            [System.Drawing.PointF]::new(36.5, 9.5),
+            [System.Drawing.PointF]::new(36.5, 13.5),
+            [System.Drawing.PointF]::new(28, 13.5),
+            [System.Drawing.PointF]::new(28, 34),
+            [System.Drawing.PointF]::new(32, 36.4),
+            [System.Drawing.PointF]::new(36.5, 33.8),
+            [System.Drawing.PointF]::new(42, 33.8),
+            [System.Drawing.PointF]::new(32, 40.5),
+            [System.Drawing.PointF]::new(24, 35.8)
+        ))
+        $g.FillPath($cobaltBright, $layer3)
+        $layer3.Dispose()
+
+        # Segmento vertical derecho de la hoja interior debajo del pliegue
+        $g.FillRectangle($cobaltBright, 39.5, 19.5, 3.8, 10.0)
+        $cobaltBright.Dispose()
+
+        # Esquina doblada verde esmeralda (#10B981)
         $greenBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(16, 185, 129))
         $tri = [System.Drawing.PointF[]]@(
-            [System.Drawing.PointF]::new(42, 14),
-            [System.Drawing.PointF]::new(52, 24),
-            [System.Drawing.PointF]::new(42, 24)
+            [System.Drawing.PointF]::new(37.5, 9.5),
+            [System.Drawing.PointF]::new(45, 17.5),
+            [System.Drawing.PointF]::new(37.5, 17.5)
         )
         $g.FillPolygon($greenBrush, $tri)
         $greenBrush.Dispose()
+
         $g.ResetTransform()
     })
 
     $title = New-Object System.Windows.Forms.Label
     $title.Text = "GabaFolio"
-    $title.Font = New-Object System.Drawing.Font("Segoe UI", 18, [System.Drawing.FontStyle]::Bold)
+    $title.Font = New-Object System.Drawing.Font("Segoe UI", 19, [System.Drawing.FontStyle]::Bold)
     $title.ForeColor = [System.Drawing.Color]::FromArgb(15, 23, 42)
     $title.TextAlign = [System.Drawing.ContentAlignment]::MiddleCenter
     $title.Location = New-Object System.Drawing.Point(20, 126)
-    $title.Size = New-Object System.Drawing.Size(400, 34)
+    $title.Size = New-Object System.Drawing.Size(400, 36)
     $form.Controls.Add($title)
 
     $subtitle = New-Object System.Windows.Forms.Label
@@ -137,7 +156,7 @@ function Show-SplashScreen {
     $subtitle.Font = New-Object System.Drawing.Font("Segoe UI", 9.5)
     $subtitle.ForeColor = [System.Drawing.Color]::FromArgb(100, 116, 139)
     $subtitle.TextAlign = [System.Drawing.ContentAlignment]::MiddleCenter
-    $subtitle.Location = New-Object System.Drawing.Point(20, 160)
+    $subtitle.Location = New-Object System.Drawing.Point(20, 162)
     $subtitle.Size = New-Object System.Drawing.Size(400, 20)
     $form.Controls.Add($subtitle)
 
@@ -146,12 +165,12 @@ function Show-SplashScreen {
     $status.Font = New-Object System.Drawing.Font("Segoe UI", 9)
     $status.ForeColor = [System.Drawing.Color]::FromArgb(71, 85, 105)
     $status.TextAlign = [System.Drawing.ContentAlignment]::MiddleCenter
-    $status.Location = New-Object System.Drawing.Point(30, 196)
+    $status.Location = New-Object System.Drawing.Point(30, 200)
     $status.Size = New-Object System.Drawing.Size(380, 20)
     $form.Controls.Add($status)
 
     $barBg = New-Object System.Windows.Forms.Panel
-    $barBg.Location = New-Object System.Drawing.Point(50, 222)
+    $barBg.Location = New-Object System.Drawing.Point(50, 226)
     $barBg.Size = New-Object System.Drawing.Size($script:SplashBarWidth, 6)
     $barBg.BackColor = [System.Drawing.Color]::FromArgb(226, 232, 240)
     $form.Controls.Add($barBg)
@@ -197,6 +216,16 @@ function Close-Splash {
 }
 #endregion
 
+function Write-UpdateErrorLog {
+    param([string]$Message)
+    try {
+        $logPath = Join-Path ([System.IO.Path]::GetTempPath()) "gabafolio_update_error.log"
+        $stamp = [DateTime]::Now.ToString("yyyy-MM-dd HH:mm:ss")
+        [System.IO.File]::AppendAllText($logPath, "[$stamp] $Message`r`n", [System.Text.Encoding]::UTF8)
+    }
+    catch {}
+}
+
 function Get-LocalState {
     if (Test-Path $StatePath) {
         try {
@@ -224,7 +253,7 @@ function Get-RemoteCommitInfo {
         "User-Agent" = "GabaFolio-Updater"
         "Accept"     = "application/vnd.github.v3+json"
     }
-    $resp = Invoke-RestMethod -Uri $ApiCommitUrl -Headers $headers -TimeoutSec 4 -UseBasicParsing
+    $resp = Invoke-RestMethod -Uri $ApiCommitUrl -Headers $headers -TimeoutSec 5 -UseBasicParsing
     return [pscustomobject]@{
         sha     = [string]$resp.sha
         message = [string](($resp.commit.message -split "`r?`n")[0])
@@ -265,40 +294,50 @@ function Download-FileWithProgress {
         [string]$Url,
         [string]$Destination
     )
-    $wc = New-Object System.Net.WebClient
-    $wc.Headers.Add("User-Agent", "GabaFolio-Updater")
-    $script:DlDone = $false
-    $script:DlError = $null
-    $script:DlPct = 0
+    $req = [System.Net.HttpWebRequest]::Create($Url)
+    $req.UserAgent = "GabaFolio-Updater"
+    $req.Timeout = 30000
+    $req.ReadWriteTimeout = 30000
+    $req.AllowAutoRedirect = $true
 
-    $progressHandler = [System.Net.DownloadProgressChangedEventHandler]{
-        param($s, $e)
-        $script:DlPct = $e.ProgressPercentage
-    }
-    $completedHandler = [System.ComponentModel.AsyncCompletedEventHandler]{
-        param($s, $e)
-        if ($e.Error) { $script:DlError = $e.Error }
-        $script:DlDone = $true
-    }
-
-    $wc.add_DownloadProgressChanged($progressHandler)
-    $wc.add_DownloadFileCompleted($completedHandler)
+    $resp = $req.GetResponse()
+    $totalBytes = $resp.ContentLength
+    $inStream = $resp.GetResponseStream()
+    $outStream = [System.IO.File]::Create($Destination)
 
     try {
-        $wc.DownloadFileAsync([Uri]$Url, $Destination)
-        while (-not $script:DlDone) {
-            if ($Splash) {
-                $barPct = 15 + [int]([Math]::Round($script:DlPct * 0.6))
-                Update-Splash -Text "Descargando actualización ($($script:DlPct)%)..." -Percent $barPct
+        $buffer = New-Object byte[] 65536
+        [long]$downloaded = 0
+        $lastUiTick = [DateTime]::UtcNow
+
+        while ($true) {
+            $read = $inStream.Read($buffer, 0, $buffer.Length)
+            if ($read -le 0) { break }
+            $outStream.Write($buffer, 0, $read)
+            $downloaded += $read
+
+            if ($Splash -and (([DateTime]::UtcNow - $lastUiTick).TotalMilliseconds -ge 80)) {
+                $mb = [Math]::Round($downloaded / 1MB, 1)
+                if ($totalBytes -gt 0) {
+                    $pct = [int]([Math]::Min(100, [Math]::Round(($downloaded * 100.0) / $totalBytes)))
+                    $barPct = 15 + [int]([Math]::Round($pct * 0.6))
+                    Update-Splash -Text "Descargando actualización ($pct% · $mb MB)..." -Percent $barPct
+                }
+                else {
+                    # GitHub zipballs suelen omitir Content-Length: estimar sobre ~14.6 MB
+                    $estPct = [int]([Math]::Min(95, [Math]::Round(($downloaded * 100.0) / 15300000.0)))
+                    $barPct = 15 + [int]([Math]::Round($estPct * 0.6))
+                    Update-Splash -Text "Descargando actualización ($mb MB)..." -Percent $barPct
+                }
+                $lastUiTick = [DateTime]::UtcNow
             }
-            Start-Sleep -Milliseconds 60
         }
-        if ($script:DlError) { throw $script:DlError }
     }
     finally {
-        $wc.remove_DownloadProgressChanged($progressHandler)
-        $wc.remove_DownloadFileCompleted($completedHandler)
-        $wc.Dispose()
+        $outStream.Close()
+        $outStream.Dispose()
+        $inStream.Close()
+        $resp.Close()
     }
 }
 
@@ -386,7 +425,7 @@ try {
         Update-Splash -Text "Iniciando GabaFolio..." -Percent 100
         if ($LaunchUI) {
             Start-MainUI
-            Start-Sleep -Milliseconds 700
+            Start-Sleep -Milliseconds 600
         }
         Close-Splash
         exit 0
@@ -399,11 +438,12 @@ try {
         $remote = Get-RemoteCommitInfo
     }
     catch {
+        Write-UpdateErrorLog -Message "Error consultando GitHub: $($_.Exception.Message)"
         if ($Auto) {
             Update-Splash -Text "Iniciando GabaFolio..." -Percent 100
             if ($LaunchUI) {
                 Start-MainUI
-                Start-Sleep -Milliseconds 600
+                Start-Sleep -Milliseconds 500
             }
             Close-Splash
             exit 0
@@ -463,6 +503,7 @@ try {
         }
     }
     catch {
+        Write-UpdateErrorLog -Message "Error aplicando actualización: $($_.Exception.Message)"
         if (-not $Auto) {
             Close-Splash
             Write-Error "Error al aplicar la actualización: $($_.Exception.Message)"
@@ -476,7 +517,7 @@ try {
 
     if ($LaunchUI -or $RelaunchUI) {
         Start-MainUI
-        Start-Sleep -Milliseconds 700
+        Start-Sleep -Milliseconds 600
     }
 }
 finally {

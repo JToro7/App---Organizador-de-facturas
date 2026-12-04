@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0F172A"/>
-  <!-- Nivel 4 (Micro / Favicon 16px+): silueta G limpia + esquina esmeralda -->
-  <path d="M44 15H22C16.48 15 12 19.48 12 25V39C12 44.52 16.48 49 22 49H44C48.42 49 52 45.42 52 41V31H33V37.5H45V41.5C45 42.33 44.33 43 43.5 43H22.5C20.57 43 19 41.43 19 39.5V24.5C19 22.57 20.57 21 22.5 21H44V15Z" fill="#F8FAFC"/>
-  <path d="M41 15L52 26H43.5C42.12 26 41 24.88 41 23.5V15Z" fill="#10B981"/>
+  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
+  <!-- Nivel 4 (Micro / Favicon 16px+): silueta G hexagonal de Propuesta 3 + esquina esmeralda -->
+  <path d="M11 22L18 18V22L16 23V40.5L32 49.8L48 40.5V36.2H36.5L31.5 31.5H53V43.4L32 55.6L11 43.4V22Z" fill="#0F172A"/>
+  <path d="M24 10H36.5V14H28V34L32 36.4L36.5 33.8H42L32 40.5L24 35.8V10Z" fill="#2563EB"/>
+  <path d="M37.5 10L45 18H37.5V10Z" fill="#10B981"/>
 </svg>

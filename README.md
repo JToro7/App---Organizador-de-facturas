@@ -1,4 +1,4 @@
-# GabaFolio — Organizador de Paquetes de Facturación (Clínica Maicao)
+# HGFolio — Organizador de Paquetes de Facturación (Clínica Maicao)
 
 Herramienta portable y reutilizable para validar, unir y renombrar paquetes de facturación médica usando un motor extensible de perfiles por **EPS** y **tipo de ingreso**.
 

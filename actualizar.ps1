@@ -42,7 +42,7 @@ function Show-SplashScreen {
     [System.Windows.Forms.Application]::EnableVisualStyles()
 
     $form = New-Object System.Windows.Forms.Form
-    $form.Text = "GabaFolio"
+    $form.Text = "HGFolio"
     $form.Size = New-Object System.Drawing.Size(440, 270)
     $form.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::None
     $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
@@ -143,7 +143,7 @@ function Show-SplashScreen {
     })
 
     $title = New-Object System.Windows.Forms.Label
-    $title.Text = "GabaFolio"
+    $title.Text = "HGFolio"
     $title.Font = New-Object System.Drawing.Font("Segoe UI", 19, [System.Drawing.FontStyle]::Bold)
     $title.ForeColor = [System.Drawing.Color]::FromArgb(15, 23, 42)
     $title.TextAlign = [System.Drawing.ContentAlignment]::MiddleCenter
@@ -161,7 +161,7 @@ function Show-SplashScreen {
     $form.Controls.Add($subtitle)
 
     $status = New-Object System.Windows.Forms.Label
-    $status.Text = "Iniciando GabaFolio..."
+    $status.Text = "Iniciando HGFolio..."
     $status.Font = New-Object System.Drawing.Font("Segoe UI", 9)
     $status.ForeColor = [System.Drawing.Color]::FromArgb(71, 85, 105)
     $status.TextAlign = [System.Drawing.ContentAlignment]::MiddleCenter
@@ -219,7 +219,7 @@ function Close-Splash {
 function Write-UpdateErrorLog {
     param([string]$Message)
     try {
-        $logPath = Join-Path ([System.IO.Path]::GetTempPath()) "gabafolio_update_error.log"
+        $logPath = Join-Path ([System.IO.Path]::GetTempPath()) "hgfolio_update_error.log"
         $stamp = [DateTime]::Now.ToString("yyyy-MM-dd HH:mm:ss")
         [System.IO.File]::AppendAllText($logPath, "[$stamp] $Message`r`n", [System.Text.Encoding]::UTF8)
     }
@@ -250,7 +250,7 @@ function Get-LocalGitSha {
 
 function Get-RemoteCommitInfo {
     $headers = @{
-        "User-Agent" = "GabaFolio-Updater"
+        "User-Agent" = "HGFolio-Updater"
         "Accept"     = "application/vnd.github.v3+json"
     }
     $resp = Invoke-RestMethod -Uri $ApiCommitUrl -Headers $headers -TimeoutSec 5 -UseBasicParsing
@@ -295,7 +295,7 @@ function Download-FileWithProgress {
         [string]$Destination
     )
     $req = [System.Net.HttpWebRequest]::Create($Url)
-    $req.UserAgent = "GabaFolio-Updater"
+    $req.UserAgent = "HGFolio-Updater"
     $req.Timeout = 30000
     $req.ReadWriteTimeout = 30000
     $req.AllowAutoRedirect = $true
@@ -422,7 +422,7 @@ try {
     Show-SplashScreen
 
     if ($Auto -and $IsGitRepo -and (-not $Force)) {
-        Update-Splash -Text "Iniciando GabaFolio..." -Percent 100
+        Update-Splash -Text "Iniciando HGFolio..." -Percent 100
         if ($LaunchUI) {
             Start-MainUI
             Start-Sleep -Milliseconds 600
@@ -440,7 +440,7 @@ try {
     catch {
         Write-UpdateErrorLog -Message "Error consultando GitHub: $($_.Exception.Message)"
         if ($Auto) {
-            Update-Splash -Text "Iniciando GabaFolio..." -Percent 100
+            Update-Splash -Text "Iniciando HGFolio..." -Percent 100
             if ($LaunchUI) {
                 Start-MainUI
                 Start-Sleep -Milliseconds 500
@@ -473,7 +473,7 @@ try {
         Wait-ForProcessExit -TargetPid $WaitPid
     }
 
-    $tempBase = Join-Path ([System.IO.Path]::GetTempPath()) ("gabafolio_upd_" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
+    $tempBase = Join-Path ([System.IO.Path]::GetTempPath()) ("hgfolio_upd_" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
     $zipPath = "$tempBase.zip"
 
     try {
@@ -497,7 +497,7 @@ try {
         Copy-UpdateTree -SourceRoot $extractedRoot.FullName -DestRoot $ScriptRoot
         Save-LocalState -Sha $remote.sha -Message $remote.message -Date $remote.date
 
-        Update-Splash -Text "¡Actualizado! Abriendo GabaFolio..." -Percent 100
+        Update-Splash -Text "¡Actualizado! Abriendo HGFolio..." -Percent 100
         if (-not $Auto -and -not $Splash) {
             Write-Host "Actualización aplicada correctamente." -ForegroundColor Green
         }

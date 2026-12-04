@@ -1,4 +1,4 @@
-Set-StrictMode -Version Latest
+﻿Set-StrictMode -Version Latest
 
 $script:CoreDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 . (Join-Path $script:CoreDir "reglas_engine.ps1")

@@ -149,6 +149,34 @@ body {
   box-shadow: var(--shadow-sm);
 }
 
+.brand-mark .logo-detail {
+  transition: opacity 0.15s ease;
+}
+
+@media (max-width: 1020px) {
+  .brand-subtitle {
+    display: none;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+  .brand-mark svg {
+    width: 20px;
+    height: 20px;
+  }
+  .brand-mark .logo-detail {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .brand-text {
+    display: none;
+  }
+}
+
 @media print {
   :root,
   [data-theme="dark"] {

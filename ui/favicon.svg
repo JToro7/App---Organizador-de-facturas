@@ -1,10 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" rx="14" fill="#0F172A"/>
-  <!-- Outer G frame with bolder stroke for small sizes -->
-  <path d="M46 14H22C16.48 14 12 18.48 12 24V40C12 45.52 16.48 50 22 50H44C48.42 50 52 46.42 52 42V30H32V37H44V41.5C44 42.33 43.33 43 42.5 43H22.5C20.57 43 19 41.43 19 39.5V24.5C19 22.57 20.57 21 22.5 21H46V14Z" fill="#F8FAFC"/>
-  <!-- Bolder converging folio bars -->
-  <rect x="24" y="25" width="16" height="5" rx="2" fill="#60A5FA"/>
-  <rect x="24" y="33" width="8" height="5" rx="2" fill="#3B82F6"/>
-  <!-- Prominent folded top-right corner -->
-  <path d="M40 14L52 26H43C41.34 26 40 24.66 40 23V14Z" fill="#10B981"/>
+  <!-- Nivel 4 (Micro / Favicon 16px+): silueta G limpia + esquina esmeralda -->
+  <path d="M44 15H22C16.48 15 12 19.48 12 25V39C12 44.52 16.48 49 22 49H44C48.42 49 52 45.42 52 41V31H33V37.5H45V41.5C45 42.33 44.33 43 43.5 43H22.5C20.57 43 19 41.43 19 39.5V24.5C19 22.57 20.57 21 22.5 21H44V15Z" fill="#F8FAFC"/>
+  <path d="M41 15L52 26H43.5C42.12 26 41 24.88 41 23.5V15Z" fill="#10B981"/>
 </svg>

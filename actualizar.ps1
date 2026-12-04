@@ -103,20 +103,20 @@ function Show-SplashScreen {
         $whiteBrush.Dispose()
         $gPath.Dispose()
 
-        # Barras convergentes azul cobalto
+        # Barras convergentes azul cobalto (proporciones finas Nivel 1)
         $blue1 = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(96, 165, 250))
         $blue2 = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(59, 130, 246))
-        $g.FillRectangle($blue1, 24, 25, 16, 5)
-        $g.FillRectangle($blue2, 24, 33, 8, 5)
+        $g.FillRectangle($blue1, 24, 24.5, 16, 4.0)
+        $g.FillRectangle($blue2, 24, 32.0, 8.5, 4.0)
         $blue1.Dispose()
         $blue2.Dispose()
 
         # Esquina doblada verde esmeralda
         $greenBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(16, 185, 129))
         $tri = [System.Drawing.PointF[]]@(
-            [System.Drawing.PointF]::new(40, 14),
-            [System.Drawing.PointF]::new(52, 26),
-            [System.Drawing.PointF]::new(40, 26)
+            [System.Drawing.PointF]::new(42, 14),
+            [System.Drawing.PointF]::new(52, 24),
+            [System.Drawing.PointF]::new(42, 24)
         )
         $g.FillPolygon($greenBrush, $tri)
         $greenBrush.Dispose()

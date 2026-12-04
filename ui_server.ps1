@@ -600,7 +600,7 @@ try {
                         }
                         Start-Process -FilePath "powershell.exe" -ArgumentList @(
                             "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-STA",
-                            "-File", $UpdaterPath, "-WaitPid", "$PID", "-Splash", "-RelaunchUI"
+                            "-File", "`"$UpdaterPath`"", "-WaitPid", "$PID", "-Splash", "-RelaunchUI"
                         ) -WorkingDirectory $ScriptRoot
                         $script:ShutdownRequested = $true
                         Write-JsonResponse -Response $res -StatusCode 200 -Data @{ ok = $true; restarting = $true }

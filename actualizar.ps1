@@ -376,9 +376,9 @@ function Copy-UpdateTree {
 function Start-MainUI {
     $uiServer = Join-Path $ScriptRoot "ui_server.ps1"
     if (-not (Test-Path $uiServer)) { return }
-    $argList = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-STA", "-File", $uiServer)
+    $argList = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-STA", "-File", "`"$uiServer`"")
     if (-not [string]::IsNullOrWhiteSpace($InitialFolder)) {
-        $argList += @("-InitialFolder", $InitialFolder)
+        $argList += @("-InitialFolder", "`"$InitialFolder`"")
     }
     Start-Process -FilePath "powershell.exe" -ArgumentList $argList -WorkingDirectory $ScriptRoot | Out-Null
 }

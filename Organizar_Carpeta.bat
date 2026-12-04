@@ -25,6 +25,10 @@ if "%TARGET%"=="" (
 rem Quitar comillas si el usuario las pego
 set "TARGET=%TARGET:"=%"
 
+if exist "%SCRIPT_DIR%actualizar.ps1" (
+    powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "%SCRIPT_DIR%actualizar.ps1" -Auto >nul 2>&1
+)
+
 powershell -NoProfile -ExecutionPolicy Bypass -File "%SCRIPT_DIR%organizar_factura.ps1" -Carpeta "%TARGET%"
 echo.
 pause

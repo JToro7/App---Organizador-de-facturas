@@ -4,6 +4,7 @@ _organizado/
 *.tmp
 temp/
 tmp/
+.update_state.json
 
 # Configuración local de agentes / IDE
 .agents/

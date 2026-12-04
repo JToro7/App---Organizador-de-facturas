@@ -12,6 +12,7 @@ $CorePath = Join-Path $ScriptRoot "core\organizador_core.ps1"
 $LibRoot = Join-Path $ScriptRoot "lib"
 $RulesRoot = Join-Path $ScriptRoot "reglas"
 $UiDir = Join-Path $ScriptRoot "ui"
+$UpdaterPath = Join-Path $ScriptRoot "actualizar.ps1"
 
 function Show-FatalStartupError {
     param([string]$Message)
@@ -568,6 +569,41 @@ try {
                             $script:DisconnectUtc = [DateTime]::UtcNow
                         }
                         Write-JsonResponse -Response $res -StatusCode 200 -Data @{ ok = $true }
+                        continue
+                    }
+
+                    if ($req.HttpMethod -eq "GET" -and $path -eq "/api/update/check") {
+                        if (-not (Test-Path $UpdaterPath)) {
+                            Write-JsonResponse -Response $res -StatusCode 200 -Data @{ ok = $false; hasUpdate = $false; error = "No se encontró actualizar.ps1" }
+                            continue
+                        }
+                        try {
+                            $rawOut = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $UpdaterPath -CheckOnly 2>$null
+                            $jsonLine = ($rawOut | Select-Object -Last 1)
+                            $parsed = $jsonLine | ConvertFrom-Json
+                            Write-JsonResponse -Response $res -StatusCode 200 -Data $parsed
+                        }
+                        catch {
+                            Write-JsonResponse -Response $res -StatusCode 200 -Data @{ ok = $false; offline = $true; hasUpdate = $false; error = $_.Exception.Message }
+                        }
+                        continue
+                    }
+
+                    if ($req.HttpMethod -eq "POST" -and $path -eq "/api/update/apply") {
+                        if (-not (Test-Path $UpdaterPath)) {
+                            Write-JsonResponse -Response $res -StatusCode 404 -Data @{ error = "No se encontró actualizar.ps1." }
+                            continue
+                        }
+                        if (Test-Path (Join-Path $ScriptRoot ".git")) {
+                            Write-JsonResponse -Response $res -StatusCode 400 -Data @{ error = "Este directorio es un repositorio Git local; actualiza con 'git pull'." }
+                            continue
+                        }
+                        Start-Process -FilePath "powershell.exe" -ArgumentList @(
+                            "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden",
+                            "-File", $UpdaterPath, "-WaitPid", "$PID", "-RelaunchUI"
+                        ) -WorkingDirectory $ScriptRoot
+                        $script:ShutdownRequested = $true
+                        Write-JsonResponse -Response $res -StatusCode 200 -Data @{ ok = $true; restarting = $true }
                         continue
                     }
 

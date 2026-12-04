@@ -289,6 +289,18 @@ body {
   border-color: var(--hairline-strong);
 }
 
+.btn-update {
+  background-color: var(--accent-soft, rgba(37, 99, 235, 0.12));
+  color: var(--accent, #2563eb);
+  border-color: var(--accent, #2563eb);
+  font-weight: 600;
+}
+
+.btn-update:hover:not(:disabled) {
+  background-color: var(--accent, #2563eb);
+  color: #ffffff;
+}
+
 .btn-ghost {
   background-color: transparent;
   color: var(--text-secondary);

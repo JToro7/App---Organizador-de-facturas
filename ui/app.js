@@ -39,6 +39,7 @@
     selectEps: document.getElementById("selectEps"),
     selectIngreso: document.getElementById("selectIngreso"),
     btnRulesView: document.getElementById("btnRulesView"),
+    btnUpdate: document.getElementById("btnUpdate"),
     btnBackToPackages: document.getElementById("btnBackToPackages"),
     packagesSubbar: document.getElementById("packagesSubbar"),
     packagesWorkspace: document.getElementById("packagesWorkspace"),
@@ -994,8 +995,49 @@
     }).catch(function () {});
   }
 
+  function checkForUpdates() {
+    if (!els.btnUpdate) return;
+    apiFetch("/api/update/check").then(function (data) {
+      if (!data || !data.ok || !data.hasUpdate || data.isGitRepo) {
+        els.btnUpdate.hidden = true;
+        return;
+      }
+      var shortSha = data.latestSha ? String(data.latestSha).slice(0, 7) : "";
+      var msg = data.latestMessage ? " — " + data.latestMessage : "";
+      els.btnUpdate.title = "Nueva versión disponible (" + shortSha + msg + ")";
+      els.btnUpdate.dataset.sha = shortSha;
+      els.btnUpdate.dataset.message = data.latestMessage || "";
+      els.btnUpdate.hidden = false;
+    }).catch(function () {});
+  }
+
+  if (els.btnUpdate) {
+    els.btnUpdate.addEventListener("click", function () {
+      var sha = els.btnUpdate.dataset.sha || "";
+      var msg = els.btnUpdate.dataset.message || "";
+      var detail = sha ? ("Versión " + sha + (msg ? ": " + msg : "") + ". ") : "";
+      openGenericConfirm({
+        title: "Actualizar aplicación",
+        body: detail + "Se descargará la última versión desde GitHub y la ventana se reiniciará automáticamente. Tus reglas personalizadas se conservarán.",
+        confirmLabel: "Actualizar ahora",
+        onConfirm: function () {
+          els.btnUpdate.disabled = true;
+          apiFetch("/api/update/apply", { method: "POST", body: "{}" })
+            .then(function () {
+              document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:system-ui,sans-serif;color:var(--text-primary,#1f2937)">Actualizando aplicación, reiniciando en unos segundos…</div>';
+            })
+            .catch(function (err) {
+              els.btnUpdate.disabled = false;
+              alert((err && err.message) ? err.message : "No se pudo iniciar la actualización.");
+            });
+        }
+      });
+    });
+  }
+
   // Initial state
   updateControlsEnabled();
+  checkForUpdates();
   loadRuleCatalog().then(function () {
     var h = window.location.hash || "";
     if (h.indexOf("#reglas") === 0) {

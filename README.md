@@ -62,3 +62,6 @@ Arrastra la carpeta de una factura o de un lote completo directamente sobre `Org
 ## Requisitos
 - Windows 10 / 11 (usa PowerShell, Microsoft Edge en modo aplicación y OCR nativo de Windows).
 - No requiere instalar Python, Node.js ni programas adicionales: las librerías (`PdfPig` y `qpdf`) están incluidas en la subcarpeta `lib\`.
+
+## Actualizaciones automáticas
+Las copias portables (descargadas sin `.git`) verifican automáticamente si hay nuevos commits en la rama `main` del repositorio público al abrir `Organizador_UI.bat` o `Organizar_Carpeta.bat`, descargan los cambios y conservan las reglas personalizadas en `reglas/`. También puedes ejecutar `.\actualizar.ps1` manualmente desde PowerShell.

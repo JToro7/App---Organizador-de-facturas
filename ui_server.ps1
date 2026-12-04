@@ -24,7 +24,7 @@ function Show-FatalStartupError {
             Add-Type -AssemblyName System.Windows.Forms
             [System.Windows.Forms.MessageBox]::Show(
                 "No se pudo iniciar la interfaz del Organizador:`n`n$Message`n`nDetalle guardado en: $logPath",
-                "Organizador de Facturación — Error",
+                "GabaFolio — Error",
                 [System.Windows.Forms.MessageBoxButtons]::OK,
                 [System.Windows.Forms.MessageBoxIcon]::Error
             ) | Out-Null
@@ -531,10 +531,10 @@ try {
                     continue
                 }
 
-                if ($req.HttpMethod -eq "GET" -and ($path -eq "/styles.css" -or $path -eq "/app.js" -or $path -eq "/rules_editor.js")) {
+                if ($req.HttpMethod -eq "GET" -and ($path -eq "/styles.css" -or $path -eq "/app.js" -or $path -eq "/rules_editor.js" -or $path -eq "/favicon.svg")) {
                     $fileName = $path.TrimStart('/')
                     $assetPath = Join-Path $UiDir $fileName
-                    $mime = if ($fileName.EndsWith(".css")) { "text/css; charset=utf-8" } else { "application/javascript; charset=utf-8" }
+                    $mime = if ($fileName.EndsWith(".css")) { "text/css; charset=utf-8" } elseif ($fileName.EndsWith(".svg")) { "image/svg+xml; charset=utf-8" } else { "application/javascript; charset=utf-8" }
                     $bytes = [System.IO.File]::ReadAllBytes($assetPath)
                     Write-HttpResponse -Response $res -StatusCode 200 -ContentType $mime -BodyBytes $bytes
                     continue

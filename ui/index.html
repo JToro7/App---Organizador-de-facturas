@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organizador de facturación — Clínica Maicao</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("org_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+      window.__ORG_BOOT__ = {
+        token: "{{SESSION_TOKEN}}",
+        initialFolder: "{{INITIAL_FOLDER}}"
+      };
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="3"></rect>
+            <line x1="8" y1="8" x2="16" y2="8"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+            <line x1="8" y1="16" x2="12" y2="16"></line>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">Organizador de facturación</span>
+          <span class="brand-subtitle">Clínica Maicao</span>
+        </div>
+      </div>
+
+      <form class="path-form" id="pathForm" autocomplete="off">
+        <div class="input-group path-group">
+          <span class="input-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </span>
+          <input id="folderInput" class="input mono" type="text" placeholder="Ruta de carpeta o lote (local o \\Servidor\...)" aria-label="Ruta de carpeta">
+        </div>
+        <button type="button" class="btn btn-secondary" id="btnBrowse">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path>
+          </svg>
+          <span>Examinar</span>
+        </button>
+        <button type="submit" class="btn btn-secondary" id="btnScan">Cargar</button>
+      </form>
+
+      <div class="nit-field">
+        <label for="nitInput" class="field-label">NIT</label>
+        <input id="nitInput" class="input mono nit-input" type="text" value="839000356" maxlength="15" aria-label="NIT de la institución">
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-secondary" id="btnRulesView" title="Configurar reglas y políticas">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span>Reglas</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="btnTheme" title="Cambiar tema" aria-label="Cambiar entre tema claro y oscuro">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnSimulate" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Simular auditoría</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="btnOrganize" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+          <span>Organizar paquete</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="subbar" id="packagesSubbar">
+      <div class="subbar-options">
+        <div class="select-field">
+          <label for="selectEps" class="field-label">EPS</label>
+          <select id="selectEps" class="select-input" aria-label="Perfil de EPS">
+            <option value="auto">Automático</option>
+          </select>
+        </div>
+        <div class="select-field">
+          <label for="selectIngreso" class="field-label">Ingreso</label>
+          <select id="selectIngreso" class="select-input" aria-label="Tipo de ingreso">
+            <option value="auto">Automático</option>
+          </select>
+        </div>
+        <label class="toggle-control">
+          <input type="checkbox" id="chkKeepOriginals">
+          <span>Conservar originales en <code class="inline-code">_organizado</code></span>
+        </label>
+        <label class="toggle-control">
+          <input type="checkbox" id="chkForce">
+          <span>Forzar con errores</span>
+        </label>
+        <span class="caution-inline hidden" id="forceCaution">Ignora validaciones críticas al organizar</span>
+      </div>
+
+      <div class="subbar-meta">
+        <span class="scope-text mono" id="scopeIndicator">Sin carpeta cargada</span>
+        <button type="button" class="btn btn-ghost" id="btnOpenRoot" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Abrir carpeta raíz</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="workspace" id="packagesWorkspace">
+      <aside class="sidebar" aria-label="Cola de facturas">
+        <div class="sidebar-head">
+          <div class="input-group search-group">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input id="searchInput" class="input" type="search" placeholder="Buscar factura" aria-label="Buscar factura">
+          </div>
+
+          <div class="filter-list" id="filterBar" role="tablist" aria-label="Filtrar por estado">
+            <button type="button" class="filter-chip is-active" data-filter="ALL"><span>Todas</span><span class="mono count" id="cntAll">0</span></button>
+            <button type="button" class="filter-chip" data-filter="ERROR"><span>Errores</span><span class="mono count" id="cntErr">0</span></button>
+            <button type="button" class="filter-chip" data-filter="WARN"><span>Advertencias</span><span class="mono count" id="cntWarn">0</span></button>
+            <button type="button" class="filter-chip" data-filter="OK"><span>Listas</span><span class="mono count" id="cntOk">0</span></button>
+            <button type="button" class="filter-chip" data-filter="OMITIDA"><span>Omitidas</span><span class="mono count" id="cntSkip">0</span></button>
+          </div>
+        </div>
+
+        <div class="queue-list" id="queueList" role="listbox" aria-label="Facturas detectadas">
+          <div class="queue-empty">Selecciona una carpeta para explorar sus facturas</div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <div class="main-inner">
+          <div class="banner hidden" id="alertBanner" role="status">
+            <span id="alertText"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnDismissAlert">Cerrar</button>
+          </div>
+
+          <section class="empty-state" id="emptyState">
+            <div class="empty-card">
+              <h1 class="empty-title">Auditoría y ensamblaje de paquetes PDF</h1>
+              <p class="empty-desc">Carga una carpeta de factura individual o un lote completo. El motor detecta automáticamente la EPS y el tipo de ingreso para aplicar sus reglas de validación y ensamblaje.</p>
+
+              <div class="deliverables-grid">
+                <div class="deliverable-item"><span class="slot-tag mono">FEV</span><span>Factura electrónica y anexo</span></div>
+                <div class="deliverable-item"><span class="slot-tag mono">CRC</span><span>Comprobante de ingreso/prestación</span></div>
+                <div class="deliverable-item"><span class="slot-tag mono">OPF</span><span>Fórmula u orden médica</span></div>
+                <div class="deliverable-item"><span class="slot-tag mono">PDE</span><span>Validadores EPS o autorización FOMAG</span></div>
+                <div class="deliverable-item"><span class="slot-tag mono">OTR</span><span>Certificado FOMAG y soportes adicionales</span></div>
+                <div class="deliverable-item"><span class="slot-tag mono">PDX</span><span>Ayudas e imágenes DX (Consulta Externa)</span></div>
+                <div class="deliverable-item"><span class="slot-tag mono">DQX</span><span>Informe quirúrgico (Cirugías)</span></div>
+                <div class="deliverable-item"><span class="slot-tag mono">RAN</span><span>Registro de anestesia (Cirugías)</span></div>
+              </div>
+
+              <div class="empty-actions">
+                <button type="button" class="btn btn-primary" id="btnEmptyBrowse">Seleccionar carpeta</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="batch-section hidden" id="batchSection">
+            <div class="stats-row">
+              <div class="stat-card">
+                <div class="stat-label">Carpetas</div>
+                <div class="stat-value mono" id="statTotal">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Listas</div>
+                <div class="stat-value mono text-ok" id="statOk">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Con advertencias</div>
+                <div class="stat-value mono text-warn" id="statWarn">0</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Errores críticos</div>
+                <div class="stat-value mono text-err" id="statErr">0</div>
+              </div>
+            </div>
+
+            <div class="progress-panel hidden" id="progressPanel">
+              <div class="progress-head">
+                <div class="progress-info">
+                  <span class="progress-phase" id="progressPhase">Analizando</span>
+                  <span class="mono progress-folder" id="progressFolder"></span>
+                  <span class="mono progress-file" id="progressFile"></span>
+                </div>
+                <div class="progress-right">
+                  <span class="mono progress-counter" id="progressCounter">0 / 0</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnStopJob">Detener</button>
+                </div>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill" style="transform: scaleX(0)"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="inspector hidden" id="inspector">
+            <div class="inspector-header card">
+              <div class="inspector-title-row">
+                <div class="inspector-id-group">
+                  <h2 class="inspector-title mono" id="inspFactura">—</h2>
+                  <span class="status-badge" id="inspStatusBadge">Pendiente</span>
+                  <span class="profile-badge hidden" id="inspProfileBadge"></span>
+                </div>
+                <div class="inspector-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnInspOpenFolder">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span>Abrir carpeta</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnInspReaudit">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="23 4 23 10 17 10"></polyline>
+                      <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                    <span>Re-auditar</span>
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" id="btnInspOrganizeOne">Organizar solo esta</button>
+                </div>
+              </div>
+              <div class="inspector-path mono" id="inspPath"></div>
+
+              <div class="meta-grid">
+                <div class="meta-cell">
+                  <span class="meta-label">NIT</span>
+                  <span class="meta-value mono" id="inspNit">—</span>
+                </div>
+                <div class="meta-cell">
+                  <span class="meta-label">Admisión</span>
+                  <span class="meta-value mono" id="inspAdmision">—</span>
+                </div>
+                <div class="meta-cell">
+                  <span class="meta-label">Documento paciente</span>
+                  <span class="meta-value mono" id="inspPaciente">—</span>
+                </div>
+                <div class="meta-cell meta-cups">
+                  <span class="meta-label">CUPS facturados</span>
+                  <div class="cups-list" id="inspCups"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="issues-grid hidden" id="issuesGrid">
+              <div class="card issue-card issue-err hidden" id="errCard">
+                <div class="section-head">
+                  <h3 class="section-title">Errores críticos</h3>
+                  <span class="mono section-count" id="errCount">0</span>
+                </div>
+                <ul class="issue-list" id="errList"></ul>
+              </div>
+              <div class="card issue-card issue-warn hidden" id="warnCard">
+                <div class="section-head">
+                  <h3 class="section-title">Advertencias</h3>
+                  <span class="mono section-count" id="warnCount">0</span>
+                </div>
+                <ul class="issue-list" id="warnList"></ul>
+              </div>
+            </div>
+
+            <div class="card blueprint-card">
+              <div class="section-head">
+                <div>
+                  <h3 class="section-title">Plano de ensamblaje del paquete</h3>
+                  <p class="section-subtitle" id="blueprintSubtitle">Correspondencia entre archivos origen y los seis entregables estándar</p>
+                </div>
+                <span class="mono section-count" id="planSummaryCount">0 entregables</span>
+              </div>
+              <div class="blueprint-rows" id="blueprintRows"></div>
+            </div>
+
+            <div class="card hidden" id="unclassifiedCard">
+              <div class="section-head">
+                <div>
+                  <h3 class="section-title">Archivos no clasificados</h3>
+                  <p class="section-subtitle">Estos archivos no coinciden con las reglas del paquete y nunca serán eliminados</p>
+                </div>
+                <span class="mono section-count" id="unclassifiedCount">0</span>
+              </div>
+              <div class="source-chips" id="unclassifiedList"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="workspace hidden" id="rulesWorkspace">
+      <aside class="sidebar" aria-label="Perfiles de reglas">
+        <div class="sidebar-head">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnBackToPackages">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Volver a paquetes</span>
+          </button>
+        </div>
+
+        <div class="rules-nav-scroll">
+          <div class="rules-nav-group">
+            <div class="rules-section-head">
+              <span class="rules-section-title">Reglas globales</span>
+            </div>
+            <div class="rules-nav-list" id="rulesNavBase"></div>
+          </div>
+
+          <div class="rules-nav-group">
+            <div class="rules-section-head">
+              <span class="rules-section-title">Por EPS</span>
+              <button type="button" class="btn btn-ghost btn-xs" id="btnNewEps">Nueva</button>
+            </div>
+            <div class="rules-nav-list" id="rulesNavEps"></div>
+          </div>
+
+          <div class="rules-nav-group">
+            <div class="rules-section-head">
+              <span class="rules-section-title">Por tipo de ingreso</span>
+              <button type="button" class="btn btn-ghost btn-xs" id="btnNewIngreso">Nuevo</button>
+            </div>
+            <div class="rules-nav-list" id="rulesNavIngresos"></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <div class="main-inner rules-inner">
+          <div class="banner hidden" id="rulesBanner" role="status">
+            <span id="rulesBannerText"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnDismissRulesBanner">Cerrar</button>
+          </div>
+
+          <div class="card rules-header-card">
+            <div class="inspector-title-row">
+              <div class="inspector-id-group">
+                <h2 class="inspector-title" id="ruleEditorTitle">Base Clínica Maicao</h2>
+                <span class="profile-badge" id="ruleScopeBadge">Base</span>
+              </div>
+              <div class="inspector-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnRuleDuplicate">Duplicar</button>
+                <button type="button" class="btn btn-ghost btn-sm btn-danger-ghost" id="btnRuleDelete">Eliminar</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnRuleSave">Guardar cambios</button>
+              </div>
+            </div>
+            <p class="section-subtitle" id="ruleEditorSubtitle">Edita las propiedades, criterios de detección, entregables y severidad de validaciones</p>
+          </div>
+
+          <div class="card rules-card">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title">Identificación y autodetección</h3>
+                <p class="section-subtitle">Define el identificador del archivo JSON y cuándo se activa automáticamente</p>
+              </div>
+            </div>
+
+            <div class="rules-form-grid">
+              <div class="form-field">
+                <label for="ruleIdInput" class="field-label">Identificador</label>
+                <input id="ruleIdInput" class="input mono" type="text" placeholder="ej. nueva_eps">
+              </div>
+              <div class="form-field">
+                <label for="ruleNameInput" class="field-label">Nombre visible</label>
+                <input id="ruleNameInput" class="input" type="text" placeholder="ej. Nueva EPS">
+              </div>
+              <div class="form-field hidden" id="ruleBaseNitWrap">
+                <label for="ruleBaseNitInput" class="field-label">NIT por defecto</label>
+                <input id="ruleBaseNitInput" class="input mono" type="text" placeholder="839000356">
+              </div>
+              <div class="form-field form-field-check" id="ruleDefaultWrap">
+                <label class="toggle-control">
+                  <input type="checkbox" id="ruleDefaultChk">
+                  <span>Perfil predeterminado de este grupo</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="rules-detect-block" id="ruleDetectSection">
+              <div class="rules-form-grid">
+                <div class="form-field" id="ruleNitsWrap">
+                  <label for="ruleNitsInput" class="field-label">NITs de pagador (separados por coma)</label>
+                  <input id="ruleNitsInput" class="input mono" type="text" placeholder="ej. 830053105, 900156264">
+                </div>
+                <div class="form-field">
+                  <label for="ruleKeywordsInput" class="field-label">Palabras clave en texto (separadas por coma)</label>
+                  <input id="ruleKeywordsInput" class="input" type="text" placeholder="ej. FOMAG, FIDUPREVISORA">
+                </div>
+              </div>
+
+              <div class="form-field">
+                <span class="field-label">Tipos de documento que activan este perfil</span>
+                <div class="checkbox-grid" id="ruleDetectDocTypes"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card rules-card">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title">Entregables y nomenclatura</h3>
+                <p class="section-subtitle">Define archivos de salida, plantillas usando <code class="inline-code">{NIT}</code> y <code class="inline-code">{FACTURA}</code>, y qué documentos unen</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAddDeliverable">Agregar entregable</button>
+            </div>
+
+            <div class="preview-strip" id="rulePreviewStrip"></div>
+            <div class="deliverable-editor-list" id="ruleDeliverablesList"></div>
+
+            <div class="exclude-block" id="ruleExcludeSection">
+              <span class="field-label">Entregables heredados que este perfil excluye</span>
+              <div class="checkbox-grid" id="ruleExcludeGrid"></div>
+            </div>
+          </div>
+
+          <div class="card rules-card">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title">Políticas de validación</h3>
+                <p class="section-subtitle">Ajusta si cada regla bloquea la carpeta, emite advertencia o se omite</p>
+              </div>
+            </div>
+
+            <div class="validation-table-wrap">
+              <table class="validation-table">
+                <thead>
+                  <tr>
+                    <th>Validación</th>
+                    <th>Base</th>
+                    <th>Política</th>
+                  </tr>
+                </thead>
+                <tbody id="ruleValidationsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">Confirmar organización de archivos</h3>
+      </div>
+      <div class="modal-body">
+        <p class="modal-text" id="modalScopeText"></p>
+        <p class="modal-text" id="modalModeText"></p>
+        <p class="modal-caution hidden" id="modalForceText"></p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btnModalCancel">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btnModalConfirm">Confirmar y organizar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/rules_editor.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "id": "base",
+  "nombre": "Base Clínica Maicao",
+  "nitDefecto": "839000356",
+  "entregables": {
+    "FEV": {
+      "slot": "FEV",
+      "orden": 10,
+      "descripcion": "Factura + Anexo",
+      "plantilla": "FEV_{FACTURA}.pdf",
+      "fuentes": ["FACTURA", "ANEXO"],
+      "fuenteLista": "FEV_LISTO",
+      "obligatorio": true
+    },
+    "CRC": {
+      "slot": "CRC",
+      "orden": 20,
+      "descripcion": "Comprobante",
+      "plantilla": "CRC_{NIT}_{FACTURA}.pdf",
+      "fuentes": ["CRC"],
+      "obligatorio": false
+    },
+    "OPF": {
+      "slot": "OPF",
+      "orden": 30,
+      "descripcion": "Fórmula médica",
+      "plantilla": "OPF_{NIT}_{FACTURA}.pdf",
+      "fuentes": ["OPF"],
+      "obligatorio": false
+    },
+    "PDE": {
+      "slot": "PDE",
+      "orden": 40,
+      "descripcion": "Soportes EPS",
+      "plantilla": "PDE_{NIT}_{FACTURA}.pdf",
+      "fuentes": ["VALIDADOR", "DOC_S", "ADRES", "OFICIO"],
+      "fuenteLista": "PDE_LISTO",
+      "obligatorio": false
+    }
+  },
+  "validaciones": {
+    "factura_anexo_coinciden": "error",
+    "admision_coincide": "error",
+    "paciente_coincide": "error",
+    "adres_activo": "warning",
+    "validador_eps": "error",
+    "validador_vs_encabezado": "warning",
+    "validador_grupo_servicio": "warning",
+    "cups_en_dqx": "warning",
+    "cups_en_opf": "warning",
+    "faltante_crc": "warning",
+    "faltante_opf": "warning",
+    "faltante_pde": "off",
+    "faltante_otr": "off",
+    "faltante_pde_componentes": "warning",
+    "certificado_fomag_activo": "off",
+    "autorizacion_fomag_vs_factura": "off",
+    "autorizacion_fomag_vs_cups": "off"
+  }
+}

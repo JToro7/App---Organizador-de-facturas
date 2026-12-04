@@ -1,0 +1,11 @@
+{
+  "id": "sanitas",
+  "nombre": "Estándar / Sanitas",
+  "hereda": "base",
+  "esDefecto": true,
+  "detectar": {
+    "nitPagador": ["800251440"],
+    "texto": ["EPS SANITAS", "SANITAS"],
+    "tiposDocumento": ["VALIDADOR", "DOC_S", "ADRES"]
+  }
+}

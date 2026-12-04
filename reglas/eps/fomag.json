@@ -1,0 +1,60 @@
+{
+  "id": "fomag",
+  "nombre": "FOMAG (Fideicomiso)",
+  "hereda": "base",
+  "esDefecto": false,
+  "detectar": {
+    "nitPagador": ["830053105"],
+    "texto": [
+      "FOMAG",
+      "FIDUPREVISORA",
+      "FIDUCIARIA LA PREVISORA",
+      "FONDO NACIONAL DE PRESTACIONES SOCIALES DEL MAGISTERIO"
+    ],
+    "tiposDocumento": ["AUTORIZACION_FOMAG", "CERTIFICADO_FOMAG"]
+  },
+  "entregables": {
+    "FEV": {
+      "plantilla": "FEV_{NIT}_{FACTURA}.pdf",
+      "obligatorio": true
+    },
+    "CRC": {
+      "descripcion": "Comprobante de ingreso",
+      "obligatorio": true
+    },
+    "OPF": {
+      "descripcion": "Orden / Fórmula",
+      "obligatorio": true
+    },
+    "PDE": {
+      "descripcion": "Autorización FOMAG",
+      "plantilla": "PDE_{NIT}_{FACTURA}.pdf",
+      "fuentes": ["AUTORIZACION_FOMAG"],
+      "fuenteLista": "PDE_LISTO",
+      "obligatorio": true
+    },
+    "OTR": {
+      "slot": "OTR",
+      "orden": 50,
+      "descripcion": "Certificado FOMAG / Otros",
+      "plantilla": "OTR_{NIT}_{FACTURA}.pdf",
+      "fuentes": ["CERTIFICADO_FOMAG", "OTRO_SOPORTE"],
+      "fuenteLista": "OTR_LISTO",
+      "obligatorio": true
+    }
+  },
+  "validaciones": {
+    "adres_activo": "off",
+    "validador_eps": "off",
+    "validador_vs_encabezado": "off",
+    "validador_grupo_servicio": "off",
+    "faltante_pde_componentes": "off",
+    "faltante_crc": "error",
+    "faltante_opf": "error",
+    "faltante_pde": "error",
+    "faltante_otr": "error",
+    "certificado_fomag_activo": "warning",
+    "autorizacion_fomag_vs_factura": "warning",
+    "autorizacion_fomag_vs_cups": "warning"
+  }
+}

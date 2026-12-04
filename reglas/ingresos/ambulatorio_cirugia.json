@@ -1,0 +1,28 @@
+{
+  "id": "ambulatorio_cirugia",
+  "nombre": "Ambulatorio (Cirugías)",
+  "esDefecto": true,
+  "detectar": {
+    "tiposDocumento": ["DQX", "RAN"],
+    "texto": ["04-QUIRURGICO", "QUIROFANO", "DESCRIPCION QUIRURGICA"]
+  },
+  "entregables": {
+    "DQX": {
+      "slot": "DQX",
+      "orden": 70,
+      "descripcion": "Informe quirúrgico",
+      "plantilla": "DQX_{NIT}_{FACTURA}.pdf",
+      "fuentes": ["DQX"],
+      "obligatorio": false
+    },
+    "RAN": {
+      "slot": "RAN",
+      "orden": 80,
+      "descripcion": "Registro anestesia",
+      "plantilla": "RAN_{NIT}_{FACTURA}.pdf",
+      "fuentes": ["RAN"],
+      "obligatorio": false
+    }
+  },
+  "excluirEntregables": ["PDX"]
+}

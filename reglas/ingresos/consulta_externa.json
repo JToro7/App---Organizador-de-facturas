@@ -1,0 +1,27 @@
+{
+  "id": "consulta_externa",
+  "nombre": "Consulta Externa",
+  "esDefecto": false,
+  "detectar": {
+    "tiposDocumento": ["PDX"],
+    "texto": [
+      "COD: 01 - CE",
+      "UNIDAD FUNCIONAL DE CONSULTA EXTERNA",
+      "PROCEDENCIA: CONSULTA EXTERNA"
+    ]
+  },
+  "entregables": {
+    "PDX": {
+      "slot": "PDX",
+      "orden": 60,
+      "descripcion": "Ayudas / Imágenes DX",
+      "plantilla": "PDX_{NIT}_{FACTURA}.pdf",
+      "fuentes": ["PDX"],
+      "obligatorio": false
+    }
+  },
+  "excluirEntregables": ["DQX", "RAN"],
+  "validaciones": {
+    "cups_en_dqx": "off"
+  }
+}

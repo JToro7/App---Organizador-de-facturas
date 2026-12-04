@@ -1,0 +1,16 @@
+# Carpetas de salida y temporales del organizador
+_organizado/
+*.log
+*.tmp
+temp/
+tmp/
+
+# Configuración local de agentes / IDE
+.agents/
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
